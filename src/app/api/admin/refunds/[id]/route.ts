@@ -11,7 +11,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const parsed = await parseBody(request, refundDecisionSchema);
     if (parsed.error) return parsed.error;
     await decideRefund(id, parsed.data.decision, session.id, parsed.data.note);
-    logAudit({ actorId: session.id, actorRole: session.role, action: parsed.data.decision === "approve" ? "admin.refund.approved" : "admin.refund.rejected", entityType: "refund", entityId: id, metadata: { note: parsed.data.note || null }, ip: getClientIp(request) });
+    logAudit({
+      actorId: session.id,
+      actorRole: session.role,
+      action: parsed.data.decision === "approve" ? "admin.refund.approved" : "admin.refund.rejected",
+      entityType: "refund",
+      entityId: id,
+      metadata: { note: parsed.data.note || null },
+      ip: getClientIp(request),
+    });
     return jsonOk({ ok: true });
   } catch (error) {
     return handleApiError(error);
