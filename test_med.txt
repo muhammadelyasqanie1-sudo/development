@@ -1,0 +1,3 @@
+line1 "quoted"
+line2 with backslash \
+line3 unicode: café
