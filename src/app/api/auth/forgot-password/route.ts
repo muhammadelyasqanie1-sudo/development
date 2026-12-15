@@ -22,7 +22,12 @@ export async function POST(request: Request) {
       const token = createAuthToken(user.id, "reset_password", 60 * 60 * 1000);
       await sendPasswordResetEmail(user.email, token);
     }
-    return jsonOk({ ok: true, emailConfigured: isEmailConfigured(), message: "If that email has an account, a password reset link has been sent. Check your inbox." });
+    // Same response for every email to prevent account enumeration.
+    return jsonOk({
+      ok: true,
+      emailConfigured: isEmailConfigured(),
+      message: "If that email has an account, a password reset link has been sent. Check your inbox.",
+    });
   } catch (error) {
     return handleApiError(error);
   }

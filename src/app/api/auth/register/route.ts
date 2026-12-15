@@ -21,9 +21,11 @@ export async function POST(request: Request) {
     const db = getDb();
     const email = data.email;
     const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(email) as { id: string } | undefined;
-    const genericMessage = "If this email is new, your account is ready. Check your inbox for a verification link, then sign in.";
+    const genericMessage =
+      "If this email is new, your account is ready. Check your inbox for a verification link, then sign in.";
 
     if (existing) {
+      // Do not reveal whether an email is registered.
       return jsonOk({ ok: true, message: genericMessage, emailConfigured: isEmailConfigured() }, 201);
     }
 
@@ -44,10 +46,18 @@ export async function POST(request: Request) {
         if (!clash) break;
         referralCode = generateReferralCode();
       }
-      tx.prepare(`INSERT INTO users (id, email, password_hash, name, role, status, referral_code, referred_by, created_at, updated_at) VALUES (?, ?, ?, ?, 'customer', 'active', ?, ?, ?, ?)`).run(userId, email, hashPassword(data.password), data.name, referralCode, referrerId, now, now);
+      tx.prepare(
+        `INSERT INTO users (id, email, password_hash, name, role, status, referral_code, referred_by, created_at, updated_at)
+         VALUES (?, ?, ?, ?, 'customer', 'active', ?, ?, ?, ?)`,
+      ).run(userId, email, hashPassword(data.password), data.name, referralCode, referrerId, now, now);
       tx.prepare("INSERT INTO wallets (user_id, balance_minor, currency, updated_at) VALUES (?, 0, 'USD', ?)").run(userId, now);
       if (referrerId && referrerId !== userId) {
-        tx.prepare("INSERT INTO referrals (id, referrer_id, referred_user_id, status, created_at) VALUES (?, ?, ?, 'pending', ?)").run(`ref_${uuid()}`, referrerId, userId, now);
+        tx.prepare("INSERT INTO referrals (id, referrer_id, referred_user_id, status, created_at) VALUES (?, ?, ?, 'pending', ?)").run(
+          `ref_${uuid()}`,
+          referrerId,
+          userId,
+          now,
+        );
       }
     });
 
@@ -55,7 +65,16 @@ export async function POST(request: Request) {
     const emailResult = await sendVerificationEmail(email, token);
     logAudit({ actorId: userId, actorRole: "customer", action: "user.registered", entityType: "user", entityId: userId, ip });
 
-    return jsonOk({ ok: true, message: emailResult.ok ? genericMessage : `Your account is ready. Email delivery is not configured, so no verification link was sent. You can sign in now.`, emailConfigured: isEmailConfigured() }, 201);
+    return jsonOk(
+      {
+        ok: true,
+        message: emailResult.ok
+          ? genericMessage
+          : `Your account is ready. Email delivery is not configured, so no verification link was sent. You can sign in now.`,
+        emailConfigured: isEmailConfigured(),
+      },
+      201,
+    );
   } catch (error) {
     return handleApiError(error);
   }

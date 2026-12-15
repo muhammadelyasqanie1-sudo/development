@@ -15,7 +15,13 @@ export async function POST(request: Request) {
     if (!user) return jsonError("NOT_FOUND", "Account not found.", 404);
     const token = createAuthToken(user.id, "verify_email", 24 * 60 * 60 * 1000);
     const result = await sendVerificationEmail(user.email, token);
-    return jsonOk({ ok: result.ok, emailConfigured: isEmailConfigured(), message: result.ok ? "A new verification link was sent. Check your inbox." : "Email delivery is not configured, so the link could not be sent. Ask an administrator to verify your account." });
+    return jsonOk({
+      ok: result.ok,
+      emailConfigured: isEmailConfigured(),
+      message: result.ok
+        ? "A new verification link was sent. Check your inbox."
+        : "Email delivery is not configured, so the link could not be sent. Ask an administrator to verify your account.",
+    });
   } catch (error) {
     return handleApiError(error);
   }

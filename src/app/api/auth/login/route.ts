@@ -48,7 +48,10 @@ export async function POST(request: Request) {
       }
     }
 
-    const session = createSessionForUser(user.id, { ip, userAgent: request.headers.get("user-agent") });
+    const session = createSessionForUser(user.id, {
+      ip,
+      userAgent: request.headers.get("user-agent"),
+    });
     logAudit({ actorId: user.id, actorRole: user.role, action: "user.login", entityType: "user", entityId: user.id, ip });
     const response = jsonOk({ ok: true, user: serializeUser(user), csrfToken: session.csrfToken });
     response.cookies.set(SESSION_COOKIE, session.token, sessionCookieOptions(session.expiresAt));

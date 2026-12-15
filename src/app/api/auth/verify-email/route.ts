@@ -18,7 +18,11 @@ export async function POST(request: Request) {
     const userId = withTx((tx) => {
       const token = consumeAuthTokenTx(tx, data.token, "verify_email");
       if (!token) return null;
-      tx.prepare("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?").run(Date.now(), Date.now(), token.userId);
+      tx.prepare("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?").run(
+        Date.now(),
+        Date.now(),
+        token.userId,
+      );
       return token.userId;
     });
     if (!userId) return jsonError("INVALID_TOKEN", "This verification link is invalid or has expired.", 400);
