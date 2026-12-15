@@ -15,7 +15,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (parsed.error) return parsed.error;
     const ticket = getDb().prepare("SELECT id, user_id FROM support_tickets WHERE id = ?").get(id) as { id: string; user_id: string } | undefined;
     if (!ticket || ticket.user_id !== session.id) return jsonError("TICKET_NOT_FOUND", "Support ticket was not found.", 404);
-    addTicketMessage({ ticketId: id, senderId: session.id, senderRole: "customer", body: parsed.data.body, attachment: parsed.data.attachment });
+    addTicketMessage({
+      ticketId: id,
+      senderId: session.id,
+      senderRole: "customer",
+      body: parsed.data.body,
+      attachment: parsed.data.attachment,
+    });
     const detail = getTicketDetail(id);
     return jsonOk({ ok: true, ticket: detail });
   } catch (error) {

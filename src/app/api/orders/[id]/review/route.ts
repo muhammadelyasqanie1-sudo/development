@@ -22,7 +22,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const db = getDb();
     const existing = db.prepare("SELECT id FROM testimonials WHERE order_id = ?").get(id);
     if (existing) return jsonError("REVIEW_EXISTS", "This order already has a review.", 409);
-    db.prepare("INSERT INTO testimonials (id, user_id, order_id, rating, body, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)").run(`tst_${uuid()}`, session.id, id, parsed.data.rating, parsed.data.body, Date.now());
+    db.prepare("INSERT INTO testimonials (id, user_id, order_id, rating, body, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)").run(
+      `tst_${uuid()}`,
+      session.id,
+      id,
+      parsed.data.rating,
+      parsed.data.body,
+      Date.now(),
+    );
     return jsonOk({ ok: true, message: "Thank you. Your review is waiting for moderation." }, 201);
   } catch (error) {
     return handleApiError(error);

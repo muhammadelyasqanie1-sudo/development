@@ -6,9 +6,22 @@ export async function GET(request: Request) {
   try {
     const { session, error } = await requireApiUser(request, { csrf: false });
     if (error) return error;
-    const rows = getDb().prepare("SELECT id, title, body, type, link, read_at, created_at FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").all(session.id) as { id: string; title: string; body: string; type: string; link: string | null; read_at: number | null; created_at: number }[];
+    const rows = getDb()
+      .prepare("SELECT id, title, body, type, link, read_at, created_at FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 50")
+      .all(session.id) as { id: string; title: string; body: string; type: string; link: string | null; read_at: number | null; created_at: number }[];
     const unread = getDb().prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read_at IS NULL").get(session.id) as { n: number };
-    return jsonOk({ unread: unread.n, notifications: rows.map((row) => ({ id: row.id, title: row.title, body: row.body, type: row.type, link: row.link, readAt: row.read_at, createdAt: row.created_at })) });
+    return jsonOk({
+      unread: unread.n,
+      notifications: rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        body: row.body,
+        type: row.type,
+        link: row.link,
+        readAt: row.read_at,
+        createdAt: row.created_at,
+      })),
+    });
   } catch (error) {
     return handleApiError(error);
   }

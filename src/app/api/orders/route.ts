@@ -24,10 +24,23 @@ export async function POST(request: Request) {
     const parsed = await parseBody(request, orderCreateSchema);
     if (parsed.error) return parsed.error;
 
-    const result = await createOrder({ userId: session.id, offerId: parsed.data.offerId, idempotencyKey: parsed.data.idempotencyKey, expectedPriceMinor: parsed.data.expectedPriceMinor });
+    const result = await createOrder({
+      userId: session.id,
+      offerId: parsed.data.offerId,
+      idempotencyKey: parsed.data.idempotencyKey,
+      expectedPriceMinor: parsed.data.expectedPriceMinor,
+    });
     const detail = getOrderDetail(result.order.id, { id: session.id, role: session.role });
     if (!detail) return jsonError("ORDER_NOT_FOUND", "Order was not found after creation.", 500);
-    return jsonOk({ ok: true, order: detail, replayed: result.replayed, failureMessage: result.failureMessage || null }, result.replayed ? 200 : 201);
+    return jsonOk(
+      {
+        ok: true,
+        order: detail,
+        replayed: result.replayed,
+        failureMessage: result.failureMessage || null,
+      },
+      result.replayed ? 200 : 201,
+    );
   } catch (error) {
     return handleApiError(error);
   }
