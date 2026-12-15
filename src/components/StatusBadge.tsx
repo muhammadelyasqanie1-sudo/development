@@ -1,3 +1,5 @@
-import { StatusBadge } from "@/components/StatusBadge";
+import { statusLabel, statusTone } from "@/lib/format";
 
-export { StatusBadge };
+export function StatusBadge({ status }: { status: string }) {
+  return <span className={`badge ${statusTone(status)}`}>{statusLabel(status)}</span>;
+}
