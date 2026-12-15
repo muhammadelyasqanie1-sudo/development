@@ -14,8 +14,21 @@ export async function POST(request: Request) {
     const parsed = await parseBody(request, depositSchema);
     if (parsed.error) return parsed.error;
 
-    const result = await createDeposit({ userId: session.id, amountMinor: parsed.data.amountMinor, idempotencyKey: parsed.data.idempotencyKey, baseUrl: appUrl() });
-    logAudit({ actorId: session.id, actorRole: session.role, action: "deposit.checkout_created", entityType: "payment", entityId: result.payment.id, metadata: { amountMinor: parsed.data.amountMinor, replayed: result.replayed }, ip: getClientIp(request) });
+    const result = await createDeposit({
+      userId: session.id,
+      amountMinor: parsed.data.amountMinor,
+      idempotencyKey: parsed.data.idempotencyKey,
+      baseUrl: appUrl(),
+    });
+    logAudit({
+      actorId: session.id,
+      actorRole: session.role,
+      action: "deposit.checkout_created",
+      entityType: "payment",
+      entityId: result.payment.id,
+      metadata: { amountMinor: parsed.data.amountMinor, replayed: result.replayed },
+      ip: getClientIp(request),
+    });
     return jsonOk({ ok: true, payment: serializePayment(result.payment), replayed: result.replayed }, result.replayed ? 200 : 201);
   } catch (error) {
     return handleApiError(error);

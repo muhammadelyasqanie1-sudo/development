@@ -10,7 +10,16 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const unread = getUnreadNotificationCount(session.id);
 
   return (
-    <DashboardShell user={{ name: session.name, email: session.email, role: session.role, emailVerified: Boolean(session.emailVerifiedAt) }} balanceMinor={balanceMinor} unread={unread}>
+    <DashboardShell
+      user={{
+        name: session.name,
+        email: session.email,
+        role: session.role,
+        emailVerified: Boolean(session.emailVerifiedAt),
+      }}
+      balanceMinor={balanceMinor}
+      unread={unread}
+    >
       {children}
     </DashboardShell>
   );

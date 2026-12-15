@@ -12,7 +12,10 @@ export default async function NotificationsPage() {
 
   return (
     <>
-      <DashboardHeader title="Notifications" description="Account and order updates. Notifications stay here until you mark them as read." />
+      <DashboardHeader
+        title="Notifications"
+        description="Account and order updates. Notifications stay here until you mark them as read."
+      />
       <NotificationsPanel initial={notifications} />
     </>
   );
