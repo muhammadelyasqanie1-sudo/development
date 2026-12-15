@@ -12,7 +12,13 @@ export default async function SettingsPage() {
   return (
     <>
       <DashboardHeader title="Settings" description="Language, email verification status, and account preferences." />
-      <AccountSettings email={session.email} role={session.role} referralCode={session.referralCode} emailVerified={Boolean(session.emailVerifiedAt)} emailConfigured={isEmailConfigured()} />
+      <AccountSettings
+        email={session.email}
+        role={session.role}
+        referralCode={session.referralCode}
+        emailVerified={Boolean(session.emailVerifiedAt)}
+        emailConfigured={isEmailConfigured()}
+      />
     </>
   );
 }

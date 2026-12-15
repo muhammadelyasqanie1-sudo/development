@@ -11,7 +11,14 @@ export default async function ProfilePage() {
   return (
     <>
       <DashboardHeader title="Profile" description="Your name, sign-in email, and account details." />
-      <ProfileForm initialName={session.name} email={session.email} emailVerified={Boolean(session.emailVerifiedAt)} referralCode={session.referralCode} createdAt={session.createdAt} role={session.role} />
+      <ProfileForm
+        initialName={session.name}
+        email={session.email}
+        emailVerified={Boolean(session.emailVerifiedAt)}
+        referralCode={session.referralCode}
+        createdAt={session.createdAt}
+        role={session.role}
+      />
     </>
   );
 }
