@@ -14,7 +14,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const parsed = await parseBody(request, adminUserActionSchema);
     if (parsed.error) return parsed.error;
     const db = getDb();
-    const target = db.prepare("SELECT id, role, status, email FROM users WHERE id = ?").get(id) as { id: string; role: string; status: string; email: string } | undefined;
+    const target = db.prepare("SELECT id, role, status, email FROM users WHERE id = ?").get(id) as
+      | { id: string; role: string; status: string; email: string }
+      | undefined;
     if (!target) return jsonError("USER_NOT_FOUND", "User was not found.", 404);
 
     if (parsed.data.action === "suspend") {
@@ -39,7 +41,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       db.prepare("UPDATE users SET role = ?, updated_at = ? WHERE id = ?").run(parsed.data.role, Date.now(), target.id);
     }
 
-    logAudit({ actorId: session.id, actorRole: session.role, action: `admin.user.${parsed.data.action}`, entityType: "user", entityId: target.id, metadata: { email: target.email, role: parsed.data.role || null, reason: parsed.data.reason || null }, ip: getClientIp(request) });
+    logAudit({
+      actorId: session.id,
+      actorRole: session.role,
+      action: `admin.user.${parsed.data.action}`,
+      entityType: "user",
+      entityId: target.id,
+      metadata: { email: target.email, role: parsed.data.role || null, reason: parsed.data.reason || null },
+      ip: getClientIp(request),
+    });
     return jsonOk({ ok: true });
   } catch (error) {
     return handleApiError(error);

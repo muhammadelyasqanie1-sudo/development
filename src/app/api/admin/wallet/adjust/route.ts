@@ -21,9 +21,25 @@ export async function POST(request: Request) {
       const user = tx.prepare("SELECT id FROM users WHERE id = ?").get(userId);
       if (!user) throw new DomainError("USER_NOT_FOUND", "User was not found.", 404);
       const reference = `adjust:${uuid()}`;
-      const input = { userId, amountMinor: Math.abs(amountMinor), type: "adjustment" as const, reference, description: `Audited balance adjustment: ${reason}`, createdBy: session.id, metadata: { reason, adminId: session.id } };
+      const input = {
+        userId,
+        amountMinor: Math.abs(amountMinor),
+        type: "adjustment" as const,
+        reference,
+        description: `Audited balance adjustment: ${reason}`,
+        createdBy: session.id,
+        metadata: { reason, adminId: session.id },
+      };
       const ledger = amountMinor > 0 ? creditWalletTx(tx, input) : debitWalletTx(tx, input);
-      writeAudit(tx, { actorId: session.id, actorRole: session.role, action: "admin.wallet.adjustment", entityType: "wallet", entityId: userId, metadata: { amountMinor, reason, reference, balanceAfterMinor: ledger.balanceAfterMinor }, ip });
+      writeAudit(tx, {
+        actorId: session.id,
+        actorRole: session.role,
+        action: "admin.wallet.adjustment",
+        entityType: "wallet",
+        entityId: userId,
+        metadata: { amountMinor, reason, reference, balanceAfterMinor: ledger.balanceAfterMinor },
+        ip,
+      });
       return ledger;
     });
     return jsonOk({ ok: true, balanceAfterMinor: result.balanceAfterMinor, transactionId: result.transactionId });
