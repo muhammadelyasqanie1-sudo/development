@@ -118,12 +118,12 @@ export const countrySchema = z.object({
 });
 
 export const serviceSchema = z.object({
-  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,50}$/, "Use lowercase letters, numbers, and hyphens."),
+  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,50}$/),
   name: z.string().trim().min(2).max(80),
   category: z.string().trim().min(2).max(60),
   description: z.string().trim().min(10).max(1000),
   icon: z.string().trim().min(2).max(40).default("message-square"),
-  brandColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex color such as #6558F5."),
+  brandColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/),
   restrictions: z.string().trim().max(1500).default(""),
   terms: z.string().trim().max(3000).default(""),
   active: z.boolean().default(true),
@@ -174,7 +174,7 @@ export const settingsSchema = z.object({
   announcement: z.string().trim().max(500).optional(),
   support_email: z.string().trim().max(254).optional(),
   referral_enabled: z.enum(["0", "1"]).optional(),
-  referral_reward_minor: z.string().regex(/^\d{1,6}$/, "Use whole cents, for example 100 for $1.00.").optional(),
+  referral_reward_minor: z.string().regex(/^\d{1,6}$/).optional(),
   maintenance_mode: z.enum(["0", "1"]).optional(),
   max_active_orders_per_user: z.string().regex(/^\d{1,3}$/).optional(),
 });
