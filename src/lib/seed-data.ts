@@ -59,9 +59,9 @@ export const SEED_SERVICES: SeedService[] = [
   { slug: "tiktok", name: "TikTok", category: "Social", description: "Use-case category for TikTok verification. Acceptance is never guaranteed.", icon: "music-2", brandColor: "#25F4EE", restrictions: "Do not use for spam, fake engagement, or evading a platform ban.", terms: brandNote("TikTok"), popularity: 65 },
   { slug: "x", name: "X", category: "Social", description: "Use-case category for X verification. Acceptance is never guaranteed.", icon: "at-sign", brandColor: "#F5F7FF", restrictions: "Do not use for spam, fake accounts, or evading a platform ban.", terms: brandNote("X"), popularity: 50 },
   { slug: "amazon", name: "Amazon", category: "Commerce", description: "Use-case category for Amazon verification. Acceptance is never guaranteed.", icon: "shopping-bag", brandColor: "#FF9900", restrictions: "Do not use for fraud, fake reviews, or breaching marketplace rules.", terms: brandNote("Amazon"), popularity: 45 },
-  { slug: "discord", name: "Discord", category: "Social", description: "Use-case category for Discord verification. Acceptance is never guaranteed.", icon: "gamepad-2", brandColor: "#5865F2", restrictions: "Do not use for spam, ban evasion, or abuse.", terms: brandNote("Discord"), popularity: 40 },
+  { slug: "discord", name: "Discord", category: "Social", description: "Use-case category for Discord verification. Acceptance is never guaranteed.", icon: "gamepad-2", brandColor: "#5865F2", restrictions: "Do not use for spam, fake engagement, or evading a platform ban.", terms: brandNote("Discord"), popularity: 40 },
   { slug: "uber", name: "Uber", category: "Commerce", description: "Use-case category for Uber verification. Acceptance is never guaranteed.", icon: "car-front", brandColor: "#F5F7FF", restrictions: "Do not use for fraud or to breach transport-platform rules.", terms: brandNote("Uber"), popularity: 35 },
-  { slug: "linkedin", name: "LinkedIn", category: "Social", description: "Use-case category for LinkedIn verification. Acceptance is never guaranteed.", icon: "briefcase", brandColor: "#0A66C2", restrictions: "Do not use for fake profiles, spam, or recruitment fraud.", terms: brandNote("LinkedIn"), popularity: 30 },
+  { slug: "linkedin", name: "LinkedIn", category: "Social", description: "Use-case category for LinkedIn verification. Acceptance is never guaranteed.", icon: "linkedin", brandColor: "#0A66C2", restrictions: "Do not use for fake profiles, spam, or recruitment fraud.", terms: brandNote("LinkedIn"), popularity: 30 },
 ];
 
 export const SEED_FAQS: { question: string; answer: string; category: string; sortOrder: number }[] = [
@@ -97,7 +97,7 @@ export const SEED_FAQS: { question: string; answer: string; category: string; so
   },
   {
     question: "What happens if a number cannot be provided?",
-    answer: "If the provider cannot reserve a number after your wallet is debited, the order fails and the full amount returns to your wallet automatically with a ledger reference.",
+    answer: "If the provider cannot reserve a number after your wallet is charged, the order fails and the full amount returns to your wallet automatically with a ledger reference.",
     category: "Refunds",
     sortOrder: 6,
   },
