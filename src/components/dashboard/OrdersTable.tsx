@@ -27,7 +27,9 @@ export function OrdersTable({ orders, hrefBase = "/dashboard/orders" }: { orders
                   <p className="mt-1 text-xs text-muted">{formatDate(order.created_at, true)}</p>
                 </td>
                 <td className="px-5 py-4">
-                  <p className="flex items-center gap-2 font-medium text-ink"><span aria-hidden="true">{order.country_flag}</span> {order.service_name}</p>
+                  <p className="flex items-center gap-2 font-medium text-ink">
+                    <span aria-hidden="true">{order.country_flag}</span> {order.service_name}
+                  </p>
                   <p className="mt-0.5 text-xs text-muted">{order.country_name}</p>
                 </td>
                 <td className="px-5 py-4">
@@ -37,10 +39,14 @@ export function OrdersTable({ orders, hrefBase = "/dashboard/orders" }: { orders
                 <td className="px-5 py-4 text-end font-semibold text-ink">{formatMoney(order.amount_minor, order.currency)}</td>
                 <td className="px-5 py-4">
                   <StatusBadge status={order.status} />
-                  {order.failure_reason ? <p className="mt-1 max-w-[180px] truncate text-xs text-[#ff9baa]" title={order.failure_reason}>{order.failure_reason}</p> : null}
+                  {order.failure_reason ? (
+                    <p className="mt-1 max-w-[180px] truncate text-xs text-[#ff9baa]" title={order.failure_reason}>{order.failure_reason}</p>
+                  ) : null}
                 </td>
                 <td className="px-5 py-4 text-end">
-                  <Link href={`${hrefBase}/${order.id}`} className="btn btn-secondary btn-sm">View <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" /></Link>
+                  <Link href={`${hrefBase}/${order.id}`} className="btn btn-secondary btn-sm">
+                    View <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+                  </Link>
                 </td>
               </tr>
             ))}

@@ -13,9 +13,15 @@ export function ResendVerification({ compact = false }: { compact?: boolean }) {
 
   async function resend() {
     setLoading(true);
-    const result = await apiRequest<{ ok?: boolean; message?: string }>("/api/auth/resend-verification", { method: "POST", csrfToken });
+    const result = await apiRequest<{ ok?: boolean; message?: string }>("/api/auth/resend-verification", {
+      method: "POST",
+      csrfToken,
+    });
     setLoading(false);
-    if (!result.ok) { toast(result.message, "error"); return; }
+    if (!result.ok) {
+      toast(result.message, "error");
+      return;
+    }
     toast(result.data.message || "Verification request sent.", "info");
   }
 
