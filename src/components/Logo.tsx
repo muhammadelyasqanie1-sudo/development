@@ -12,7 +12,14 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
               <stop offset="1" stopColor="#16c8e8" />
             </linearGradient>
           </defs>
-          <path d="M17 19l15 28 15-28" fill="none" stroke="url(#vantel-mark)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M17 19l15 28 15-28"
+            fill="none"
+            stroke="url(#vantel-mark)"
+            strokeWidth="6.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
           <circle cx="47" cy="17" r="3.5" fill="#16c8e8" />
         </svg>
         <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

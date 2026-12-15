@@ -1,4 +1,21 @@
-import { AtSign, Briefcase, Camera, CarFront, Gamepad2, Grid2X2, Loader2, MessageCircle, MessageSquare, Music2, Phone, Search, Send, ShoppingBag, Users, type LucideIcon } from "lucide-react";
+import {
+  AtSign,
+  Briefcase,
+  Camera,
+  CarFront,
+  Gamepad2,
+  Grid2X2,
+  Loader2,
+  MessageCircle,
+  MessageSquare,
+  Music2,
+  Phone,
+  Search,
+  Send,
+  ShoppingBag,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/format";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -21,7 +38,14 @@ const ICONS: Record<string, LucideIcon> = {
 export function ServiceIcon({ name, color, className }: { name: string; color?: string; className?: string }) {
   const Icon = ICONS[name] || MessageSquare;
   return (
-    <span className={cn("grid size-10 shrink-0 place-items-center rounded-[12px] border border-white/10 bg-white/[0.04]", className)} style={color ? { color, backgroundColor: `${color}14`, borderColor: `${color}33` } : undefined} aria-hidden="true">
+    <span
+      className={cn(
+        "grid size-10 shrink-0 place-items-center rounded-[12px] border border-white/10 bg-white/[0.04]",
+        className,
+      )}
+      style={color ? { color, backgroundColor: `${color}14`, borderColor: `${color}33` } : undefined}
+      aria-hidden="true"
+    >
       <Icon className="size-[18px]" strokeWidth={1.9} />
     </span>
   );
