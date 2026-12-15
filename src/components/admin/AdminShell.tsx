@@ -1,7 +1,24 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleUserRound, CreditCard, FileText, Globe2, Headset, LayoutDashboard, ListChecks, LogOut, Menu, Package, ReceiptText, ScrollText, Settings, ShieldCheck, Users, X } from "lucide-react";
+import {
+  CircleUserRound,
+  CreditCard,
+  FileText,
+  Globe2,
+  Headset,
+  LayoutDashboard,
+  ListChecks,
+  LogOut,
+  Menu,
+  Package,
+  ReceiptText,
+  ScrollText,
+  Settings,
+  ShieldCheck,
+  Users,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -13,7 +30,19 @@ import { cn } from "@/lib/format";
 type NavItem = { href: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; badge?: number; adminOnly?: boolean };
 type NavGroup = { label: string; items: NavItem[] };
 
-export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, children }: { user: { name: string; email: string; role: string }; pendingRefunds: number; openTickets: number; pendingReviews: number; children: ReactNode }) {
+export function AdminShell({
+  user,
+  pendingRefunds,
+  openTickets,
+  pendingReviews,
+  children,
+}: {
+  user: { name: string; email: string; role: string };
+  pendingRefunds: number;
+  openTickets: number;
+  pendingReviews: number;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const { csrfToken, setAuth } = useAuth();
@@ -56,7 +85,11 @@ export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, 
     },
   ];
 
-  const initials = user.name.split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
+  const initials = user.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
 
   function isActive(item: NavItem) {
     if (item.exact) return pathname === item.href;
@@ -110,10 +143,20 @@ export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, 
                   const active = isActive(item);
                   return (
                     <li key={item.href}>
-                      <Link href={item.href} onClick={() => setMobileOpen(false)} className={cn("flex items-center gap-2.5 rounded-[11px] px-3 py-2.5 text-sm font-medium transition", active ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgba(101,88,245,0.28)]" : "text-[#aab4cb] hover:bg-white/[0.04] hover:text-ink")} aria-current={active ? "page" : undefined}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "flex items-center gap-2.5 rounded-[11px] px-3 py-2.5 text-sm font-medium transition",
+                          active ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgba(101,88,245,0.28)]" : "text-[#aab4cb] hover:bg-white/[0.04] hover:text-ink",
+                        )}
+                        aria-current={active ? "page" : undefined}
+                      >
                         <item.icon className={cn("size-4 shrink-0", active ? "text-accent-2" : "text-muted")} aria-hidden="true" />
                         <span className="flex-1">{item.label}</span>
-                        {item.badge && item.badge > 0 ? <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-semibold text-white">{item.badge > 99 ? "99+" : item.badge}</span> : null}
+                        {item.badge && item.badge > 0 ? (
+                          <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-semibold text-white">{item.badge > 99 ? "99+" : item.badge}</span>
+                        ) : null}
                       </Link>
                     </li>
                   );
@@ -122,6 +165,11 @@ export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, 
             </div>
           );
         })}
+        {!isAdmin ? (
+          <p className="mx-3 rounded-[12px] border border-line bg-white/[0.02] p-3 text-xs leading-relaxed text-muted">
+            {t("admin", "supportStaffNote")}
+          </p>
+        ) : null}
       </nav>
 
       <div className="shrink-0 space-y-2 border-t border-line p-4">
@@ -138,6 +186,7 @@ export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, 
   return (
     <div className="min-h-[100dvh] bg-[#080b14]">
       <aside className="fixed inset-y-0 start-0 z-40 hidden w-[278px] border-e border-line bg-[#0a0e1b]/95 lg:block">{sidebar}</aside>
+
       <div className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-[#080b14]/90 px-4 backdrop-blur-xl lg:hidden">
         <button type="button" onClick={() => setMobileOpen(true)} className="btn btn-secondary btn-icon" aria-label={t("admin", "openAdminMenu")} aria-expanded={mobileOpen}>
           <Menu className="size-5" aria-hidden="true" />
@@ -145,16 +194,33 @@ export function AdminShell({ user, pendingRefunds, openTickets, pendingReviews, 
         <span className="flex items-center gap-2 text-sm font-semibold text-ink"><ShieldCheck className="size-4 text-accent-2" aria-hidden="true" /> {t("admin", "adminPanel")}</span>
         <Link href="/dashboard" className="btn btn-secondary btn-sm">{t("dashboard", "dashboard")}</Link>
       </div>
+
       <AnimatePresence>
         {mobileOpen ? (
           <>
-            <motion.button type="button" aria-label={t("admin", "closeAdminMenu")} className="fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileOpen(false)} />
-            <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 340, damping: 34 }} className="fixed inset-y-0 start-0 z-[70] w-[86vw] max-w-[310px] border-e border-line bg-[#0b1020] shadow-2xl lg:hidden" aria-label={t("admin", "adminMenu")}>
+            <motion.button
+              type="button"
+              aria-label={t("admin", "closeAdminMenu")}
+              className="fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 340, damping: 34 }}
+              className="fixed inset-y-0 start-0 z-[70] w-[86vw] max-w-[310px] border-e border-line bg-[#0b1020] shadow-2xl lg:hidden"
+              aria-label={t("admin", "adminMenu")}
+            >
               {sidebar}
             </motion.aside>
           </>
         ) : null}
       </AnimatePresence>
+
       <div className="lg:ps-[278px]">
         <main className="mx-auto w-full max-w-[1320px] px-4 py-7 sm:px-6 lg:px-8 lg:py-9">{children}</main>
       </div>

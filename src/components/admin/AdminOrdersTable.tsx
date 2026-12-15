@@ -39,7 +39,9 @@ export function AdminOrdersTable({ orders }: { orders: AdminOrderRow[] }) {
                 <td className="px-5 py-4"><StatusBadge status={order.status} /></td>
                 <td className="whitespace-nowrap px-5 py-4 text-xs text-muted">{formatDate(order.created_at, true)}</td>
                 <td className="px-5 py-4 text-end">
-                  <Link href={`/admin/orders/${order.id}`} className="btn btn-secondary btn-sm">Open <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" /></Link>
+                  <Link href={`/admin/orders/${order.id}`} className="btn btn-secondary btn-sm">
+                    Open <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+                  </Link>
                 </td>
               </tr>
             ))}
