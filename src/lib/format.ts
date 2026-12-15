@@ -103,6 +103,7 @@ export function statusTone(status: string): string {
   }
 }
 
+/** Parse a user-entered decimal amount into integer minor units without floating point. */
 export function parseAmountToMinor(input: string): number | null {
   const clean = input.trim().replace(/,/g, "");
   const match = /^(\d{1,7})(?:\.(\d{1,2}))?$/.exec(clean);
