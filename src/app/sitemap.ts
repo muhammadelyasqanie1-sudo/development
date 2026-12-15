@@ -23,11 +23,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/legal/acceptable-use-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const countryEntries: MetadataRoute.Sitemap = listCountriesWithStats().map((country) => ({ url: `${base}/countries/${country.code}`, lastModified: now, changeFrequency: "weekly", priority: 0.6 }));
+  const countryEntries: MetadataRoute.Sitemap = listCountriesWithStats().map((country) => ({
+    url: `${base}/countries/${country.code}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
 
-  const serviceEntries: MetadataRoute.Sitemap = listServicesWithStats().map((service) => ({ url: `${base}/services/${service.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.6 }));
+  const serviceEntries: MetadataRoute.Sitemap = listServicesWithStats().map((service) => ({
+    url: `${base}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
 
-  const offerEntries: MetadataRoute.Sitemap = listPublicOffers({ limit: 48, availability: "all" }).offers.map((offer) => ({ url: `${base}/offers/${offer.id}`, lastModified: new Date(offer.updated_at), changeFrequency: "daily", priority: 0.7 }));
+  const offerEntries: MetadataRoute.Sitemap = listPublicOffers({ limit: 48, availability: "all" }).offers.map((offer) => ({
+    url: `${base}/offers/${offer.id}`,
+    lastModified: new Date(offer.updated_at),
+    changeFrequency: "daily",
+    priority: 0.7,
+  }));
 
   return [...staticEntries, ...countryEntries, ...serviceEntries, ...offerEntries];
 }
