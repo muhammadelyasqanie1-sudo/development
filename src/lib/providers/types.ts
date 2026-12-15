@@ -30,7 +30,7 @@ export type AvailabilityResult = {
   reason?: string;
 };
 
-export type ReserveResult = {
+export type ProviderReserveResult = {
   providerOrderId: string;
   status: "waiting_provider" | "active";
   phoneNumber?: string;
@@ -56,7 +56,7 @@ export interface ProviderAdapter {
   readonly name: string;
   isConfigured(): boolean;
   checkAvailability(offer: ProviderOffer): Promise<AvailabilityResult>;
-  reserve(offer: ProviderOffer, order: ProviderOrder): Promise<ReserveResult>;
+  reserve(offer: ProviderOffer, order: ProviderOrder): Promise<ProviderReserveResult>;
   getStatus(order: ProviderOrder): Promise<StatusResult>;
   getMessages(order: ProviderOrder): Promise<ProviderMessage[]>;
   cancel(order: ProviderOrder): Promise<void>;
